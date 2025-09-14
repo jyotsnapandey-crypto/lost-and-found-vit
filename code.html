@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIT Bhopal - Lost & Found</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --vit-primary: #1e3a8a;
+            --vit-secondary: #3b82f6;
+            --vit-accent: #f59e0b;
+            --vit-success: #10b981;
+            --vit-danger: #ef4444;
+            --vit-dark: #1f2937;
+            --vit-light: #f8fafc;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--vit-primary) !important;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--vit-dark) !important;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--vit-primary) !important;
+            transform: translateY(-1px);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background: var(--vit-primary);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after {
+            width: 80%;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--vit-primary) 0%, var(--vit-secondary) 100%);
+            color: white;
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff, #e2e8f0);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Card Styles */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 24px;
+            box-shadow: var(--shadow-xl);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .feature-card {
+            padding: 40px;
+            text-align: center;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            background: linear-gradient(135deg, var(--vit-primary), var(--vit-secondary));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+
+        /* Button Styles */
+        .btn-vit {
+            background: linear-gradient(135deg, var(--vit-primary), var(--vit-secondary));
+            border: none;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-vit::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        .btn-vit:hover::before {
+            left: 100%;
+        }
+
+        .btn-vit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(30, 58, 138, 0.4);
+            color: white;
+        }
+
+        .btn-outline-vit {
+            border: 2px solid white;
+            color: white;
+            background: transparent;
+            padding: 14px 28px;
+            border-radius: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-vit:hover {
+            background: white;
+            color: var(--vit-primary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Stats Cards */
+        .stats-card {
+            background: linear-gradient(135deg, var(--vit-primary), var(--vit-secondary));
+            color: white;
+            padding: 32px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            transform: scale(0);
+            transition: transform 0.6s ease;
+        }
+
+        .stats-card:hover::before {
+            transform: scale(1);
+        }
+
+        .stats-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stats-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        /* Form Styles */
+        .form-control, .form-select {
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 16px 20px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--vit-primary);
+            box-shadow: 0 0 0 0.2rem rgba(30, 58, 138, 0.25);
+            background: white;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--vit-dark);
+            margin-bottom: 8px;
+        }
+
+        /* Item Cards */
+        .item-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .item-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .status-badge {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-lost {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--vit-danger);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .status-found {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--vit-success);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        /* Modal Styles */
+        .modal-content {
+            border-radius: 24px;
+            border: none;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--vit-primary), var(--vit-secondary));
+            color: white;
+            border-radius: 24px 24px 0 0;
+            padding: 24px 32px;
+        }
+
+        .modal-body {
+            padding: 32px;
+        }
+
+        /* Page Transitions */
+        .page-content {
+            display: none;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.4s ease;
+        }
+
+        .page-content.active-page {
+            display: block !important;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .fade-in.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slide-in-left.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slide-in-right.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Search Section */
+        .search-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: var(--shadow-lg);
+            margin: 40px 0;
+        }
+
+        /* Tab Styles */
+        .nav-tabs .nav-link {
+            border: none;
+            border-radius: 12px;
+            margin-right: 8px;
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--vit-dark);
+            font-weight: 600;
+        }
+
+        .nav-tabs .nav-link.active {
+            background: var(--vit-primary);
+            color: white;
+        }
+
+        /* University Logo/Branding */
+        .university-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--vit-primary);
+        }
+
+        /* Custom VIT Locations dropdown styling */
+        .location-group {
+            font-weight: 600;
+            color: var(--vit-primary);
+            background: rgba(30, 58, 138, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .feature-card {
+                padding: 24px;
+            }
+            
+            .stats-card {
+                margin-bottom: 20px;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--vit-primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Success/Error Messages */
+        .alert-custom {
+            border-radius: 12px;
+            padding: 16px 20px;
+            border: none;
+            font-weight: 500;
+        }
+
+        .alert-success-custom {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--vit-success);
+            border-left: 4px solid var(--vit-success);
+        }
+
+        .alert-error-custom {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--vit-danger);
+            border-left: 4px solid var(--vit-danger);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#" onclick="showPage('home')">
+                <i class="fas fa-graduation-cap me-2"></i>VIT Bhopal Lost & Found
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('home')">
+                            <i class="fas fa-home me-1"></i>Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('browse')">
+                            <i class="fas fa-search me-1"></i>Browse Items
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showReportPage()">
+                            <i class="fas fa-plus me-1"></i>Report Item
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('dashboard')">
+                            <i class="fas fa-tachometer-alt me-1"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <button class="btn btn-vit ms-2" onclick="showLoginModal()">
+                            <i class="fas fa-sign-in-alt me-1"></i>Login
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page-content active-page">
+        <!-- University Badge -->
+        <div class="university-badge">
+            <i class="fas fa-university me-1"></i>VIT Bhopal
+        </div>
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto hero-content text-center">
+                        <h1 class="hero-title fade-in">Lost Something? Found Something?</h1>
+                        <p class="lead mb-5 fade-in">Connect with your VIT Bhopal community through our intelligent lost and found platform. Report, search, and reunite with your belongings across campus.</p>
+                        <div class="fade-in">
+                            <button class="btn btn-outline-vit me-3" onclick="showReportPage()">
+                                <i class="fas fa-plus me-2"></i>Report Item
+                            </button>
+                            <button class="btn btn-vit" onclick="showPage('browse')">
+                                <i class="fas fa-search me-2"></i>Search Items
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="container my-5">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="stats-card slide-in-left">
+                        <div class="stats-number">247</div>
+                        <p class="mb-0">Items Reunited</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="stats-card fade-in">
+                        <div class="stats-number">891</div>
+                        <p class="mb-0">Active Students</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="stats-card slide-in-right">
+                        <div class="stats-number">94%</div>
+                        <p class="mb-0">Success Rate</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="container my-5">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="glass-card feature-card fade-in">
+                        <div class="feature-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4 class="mb-3">Smart Matching</h4>
+                        <p>Our AI-powered system automatically matches lost and found items based on descriptions, locations, and photos across VIT Bhopal campus.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="glass-card feature-card fade-in">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4 class="mb-3">Secure & Verified</h4>
+                        <p>Campus security verification ensures safe transactions between finders and owners. All students are verified with their VIT ID.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="glass-card feature-card fade-in">
+                        <div class="feature-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h4 class="mb-3">Campus Locations</h4>
+                        <p>Find items across specific VIT Bhopal locations including labs, hostels, cafes, and all major campus areas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-sign-in-alt me-2"></i>Login to Your Account
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form onsubmit="handleLogin(event)">
+                        <div class="mb-3">
+                            <label class="form-label">VIT Email ID</label>
+                            <input type="email" class="form-control" placeholder="your.email@vitbhopal.ac.in" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" required>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">Remember me</label>
+                        </div>
+                        <button type="submit" class="btn btn-vit w-100 mb-3">
+                            <i class="fas fa-sign-in-alt me-2"></i>Login
+                        </button>
+                    </form>
+                    <hr>
+                    <div class="text-center">
+                        <p class="mb-2">Don't have an account?</p>
+                        <button class="btn btn-outline-vit" onclick="showSignupModal()">
+                            <i class="fas fa-user-plus me-2"></i>Sign Up Here
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal fade" id="signupModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-user-plus me-2"></i>Create Your Account
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form onsubmit="handleSignup(event)">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">First Name *</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Last Name *</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">VIT Registration Number *</label>
+                                <input type="text" class="form-control" placeholder="21BCE1234" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">VIT Email ID *</label>
+                                <input type="email" class="form-control" placeholder="your.email@vitbhopal.ac.in" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Phone Number *</label>
+                                <input type="tel" class="form-control" placeholder="+91 9876543210" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Branch *</label>
+                                <select class="form-select" required>
+                                    <option value="">Select Branch</option>
+                                    <option value="cse">Computer Science Engineering</option>
+                                    <option value="ece">Electronics & Communication</option>
+                                    <option value="eee">Electrical & Electronics</option>
+                                    <option value="mech">Mechanical Engineering</option>
+                                    <option value="civil">Civil Engineering</option>
+                                    <option value="biotech">Biotechnology</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Password *</label>
+                                <input type="password" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Confirm Password *</label>
+                                <input type="password" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="agreeTerms" required>
+                            <label class="form-check-label" for="agreeTerms">
+                                I agree to the Terms of Service and Privacy Policy
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-vit w-100">
+                            <i class="fas fa-user-plus me-2"></i>Create Account
+                        </button>
+                    </form>
+                    <hr>
+                    <div class="text-center">
+                        <p class="mb-0">Already have an account? 
+                            <a href="#" onclick="showLoginModal()" class="text-decoration-none">Login here</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Browse Items Page -->
+    <div id="browse-page" class="page-content" style="margin-top: 100px;">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold text-white">Browse Lost & Found Items</h2>
+                <p class="lead text-white opacity-75">Search through items reported across VIT Bhopal campus</p>
+            </div>
+            
+            <!-- Search Section -->
+            <div class="search-section">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Search Items</label>
+                        <input type="text" class="form-control" placeholder="Search by name, description..." id="searchInput">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Category</label>
+                        <select class="form-select" id="categoryFilter">
+                            <option value="">All Categories</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="documents">Documents/ID Cards</option>
+                            <option value="jewelry">Jewelry/Accessories</option>
+                            <option value="clothing">Clothing</option>
+                            <option value="bags">Bags/Backpacks</option>
+                            <option value="books">Books/Stationery</option>
+                            <option value="keys">Keys</option>
+                            <option value="sports">Sports Equipment</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Status</label>
+                        <select class="form-select" id="statusFilter">
+                            <option value="">All Status</option>
+                            <option value="lost">Lost</option>
+                            <option value="found">Found</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">&nbsp;</label>
+                        <button class="btn btn-vit w-100 d-block" onclick="filterItems()">
+                            <i class="fas fa-search me-1"></i>Search
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Items Grid -->
+            <div id="itemsGrid" class="row">
+                <!-- Items will be populated by JavaScript -->
+            </div>
+            
+            <!-- Loading Animation -->
+            <div class="loading" id="loadingSpinner">
+                <div class="spinner"></div>
+                <p>Loading items...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Item Page -->
+    <div id="report-page" class="page-content" style="margin-top: 100px;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="glass-card" style="padding: 40px;">
+                        <div class="text-center mb-4">
+                            <h2 class="display-6 fw-bold">Report an Item</h2>
+                            <p class="text-muted">Help reunite lost items with their owners at VIT Bhopal</p>
+                        </div>
+                        
+                        <!-- Tab Navigation -->
+                        <ul class="nav nav-tabs nav-fill mb-4" role="tablist">
+                            <li class="nav-item">
+                                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#lost-tab">
+                                    <i class="fas fa-frown text-danger me-2"></i>I Lost Something
+                                </button>
+                            </li>
+                            <li class="nav-item">
+                                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#found-tab">
+                                    <i class="fas fa-smile text-success me-2"></i>I Found Something
+                                </button>
+                            </li>
+                        </ul>
+
+                        <!-- Tab Content -->
+                        <div class="tab-content">
+                            <!-- Lost Item Form -->
+                            <div class="tab-pane active" id="lost-tab">
+                                <form id="lostItemForm" onsubmit="submitReport(event, 'lost')">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Item Name *</label>
+                                            <input type="text" class="form-control" placeholder="e.g., iPhone 14, Wallet, etc." required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Category *</label>
+                                            <select class="form-select" required>
+                                                <option value="">Select Category</option>
+                                                <option value="electronics">Electronics</option>
+                                                <option value="documents">Documents/ID Cards</option>
+                                                <option value="jewelry">Jewelry/Accessories</option>
+                                                <option value="clothing">Clothing</option>
+                                                <option value="bags">Bags/Backpacks</option>
+                                                <option value="books">Books/Stationery</option>
+                                                <option value="keys">Keys</option>
+                                                <option value="sports">Sports Equipment</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Brand/Make</label>
+                                            <input type="text" class="form-control" placeholder="e.g., Apple, Samsung, etc.">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Color</label>
+                                            <input type="text" class="form-control" placeholder="e.g., Black, Blue, etc.">
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Last Seen Location *</label>
+                                            <select class="form-select" required>
+                                                <option value="">Select Location</option>
+                                                <optgroup label="Academic Blocks" class="location-group">
+                                                    <option value="lab">LAB (Laboratory Block)</option>
+                                                    <option value="ab2">AB2 (Academic Block 2)</option>
+                                                    <option value="lc">LC (Learning Center)</option>
+                                                    <option value="special-block">Special Block</option>
+                                                </optgroup>
+                                                <optgroup label="Gates & Entry Points" class="location-group">
+                                                    <option value="main-gate-1">Main Gate 1</option>
+                                                    <option value="main-gate-2">Main Gate 2</option>
+                                                </optgroup>
+                                                <optgroup label="Food Courts & Cafes" class="location-group">
+                                                    <option value="mayuri">Near Mayuri</option>
+                                                    <option value="under-belly">Near Under Belly</option>
+                                                    <option value="bistro-cafe">Bistro Cafe</option>
+                                                </optgroup>
+                                                <optgroup label="Boys Hostels" class="location-group">
+                                                    <option value="boys-hostel-1">Boys Hostel Block 1</option>
+                                                    <option value="boys-hostel-2">Boys Hostel Block 2</option>
+                                                    <option value="boys-hostel-3">Boys Hostel Block 3</option>
+                                                    <option value="boys-hostel-4">Boys Hostel Block 4</option>
+                                                    <option value="boys-hostel-5">Boys Hostel Block 5</option>
+                                                    <option value="boys-hostel-6">Boys Hostel Block 6</option>
+                                                    <option value="boys-hostel-7">Boys Hostel Block 7</option>
+                                                </optgroup>
+                                                <optgroup label="Girls Hostels" class="location-group">
+                                                    <option value="girls-hostel-1">Girls Hostel Block 1</option>
+                                                    <option value="girls-hostel-2">Girls Hostel Block 2</option>
+                                                </optgroup>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Date Lost</label>
+                                            <input type="date" class="form-control">
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Detailed Description</label>
+                                        <textarea class="form-control" rows="3" placeholder="Provide detailed description including unique features, scratches, stickers, etc."></textarea>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Upload Photo (Optional)</label>
+                                        <input type="file" class="form-control" accept="image/*">
+                                        <small class="text-muted">Upload a clear photo to help others identify your item</small>
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <label class="form-label">Your Contact Information</label>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <input type="tel" class="form-control" placeholder="Phone Number" required>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <input type="email" class="form-control" placeholder="Email Address" required>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-danger w-100" style="padding: 16px; border-radius: 12px; font-weight: 600;">
+                                        <i class="fas fa-exclamation-triangle me-2"></i>Report as Lost
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- Found Item Form -->
+                            <div class="tab-pane" id="found-tab">
+                                <form id="foundItemForm" onsubmit="submitReport(event, 'found')">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Item Name *</label>
+                                            <input type="text" class="form-control" placeholder="e.g., iPhone 14, Wallet, etc." required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Category *</label>
+                                            <select class="form-select" required>
+                                                <option value="">Select Category</option>
+                                                <option value="electronics">Electronics</option>
+                                                <option value="documents">Documents/ID Cards</option>
+                                                <option value="jewelry">Jewelry/Accessories</option>
+                                                <option value="clothing">Clothing</option>
+                                                <option value="bags">Bags/Backpacks</option>
+                                                <option value="books">Books/Stationery</option>
+                                                <option value="keys">Keys</option>
+                                                <option value="sports">Sports Equipment</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Brand/Make</label>
+                                            <input type="text" class="form-control" placeholder="e.g., Apple, Samsung, etc.">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Color</label>
+                                            <input type="text" class="form-control" placeholder="e.g., Black, Blue, etc.">
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Found Location *</label>
+                                            <select class="form-select" required>
+                                                <option value="">Select Location</option>
+                                                <optgroup label="Academic Blocks" class="location-group">
+                                                    <option value="lab">LAB (Laboratory Block)</option>
+                                                    <option value="ab2">AB2 (Academic Block 2)</option>
+                                                    <option value="lc">LC (Learning Center)</option>
+                                                    <option value="special-block">Special Block</option>
+                                                </optgroup>
+                                                <optgroup label="Gates & Entry Points" class="location-group">
+                                                    <option value="main-gate-1">Main Gate 1</option>
+                                                    <option value="main-gate-2">Main Gate 2</option>
+                                                </optgroup>
+                                                <optgroup label="Food Courts & Cafes" class="location-group">
+                                                    <option value="mayuri">Near Mayuri</option>
+                                                    <option value="under-belly">Near Under Belly</option>
+                                                    <option value="bistro-cafe">Bistro Cafe</option>
+                                                </optgroup>
+                                                <optgroup label="Boys Hostels" class="location-group">
+                                                    <option value="boys-hostel-1">Boys Hostel Block 1</option>
+                                                    <option value="boys-hostel-2">Boys Hostel Block 2</option>
+                                                    <option value="boys-hostel-3">Boys Hostel Block 3</option>
+                                                    <option value="boys-hostel-4">Boys Hostel Block 4</option>
+                                                    <option value="boys-hostel-5">Boys Hostel Block 5</option>
+                                                    <option value="boys-hostel-6">Boys Hostel Block 6</option>
+                                                    <option value="boys-hostel-7">Boys Hostel Block 7</option>
+                                                </optgroup>
+                                                <optgroup label="Girls Hostels" class="location-group">
+                                                    <option value="girls-hostel-1">Girls Hostel Block 1</option>
+                                                    <option value="girls-hostel-2">Girls Hostel Block 2</option>
+                                                </optgroup>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Date Found</label>
+                                            <input type="date" class="form-control">
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Detailed Description</label>
+                                        <textarea class="form-control" rows="3" placeholder="Provide detailed description including unique features, condition, etc."></textarea>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Upload Photo (Recommended)</label>
+                                        <input type="file" class="form-control" accept="image/*">
+                                        <small class="text-muted">Upload a clear photo to help the owner identify their item</small>
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <label class="form-label">Your Contact Information</label>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <input type="tel" class="form-control" placeholder="Phone Number" required>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <input type="email" class="form-control" placeholder="Email Address" required>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-success w-100" style="padding: 16px; border-radius: 12px; font-weight: 600;">
+                                        <i class="fas fa-check-circle me-2"></i>Report as Found
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard-page" class="page-content" style="margin-top: 100px;">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold text-white">My Dashboard</h2>
+                <p class="lead text-white opacity-75">Track your reported items and activity</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="glass-card" style="padding: 32px;">
+                        <h4 class="mb-4">
+                            <i class="fas fa-list me-2"></i>My Reported Items
+                        </h4>
+                        <div id="userItems">
+                            <!-- User items will be populated here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="glass-card mb-4" style="padding: 32px;">
+                        <h4 class="mb-4">
+                            <i class="fas fa-chart-bar me-2"></i>Quick Stats
+                        </h4>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span>Items Reported:</span>
+                            <strong class="text-primary">3</strong>
+                        </div>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span>Items Reunited:</span>
+                            <strong class="text-success">1</strong>
+                        </div>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span>Success Rate:</span>
+                            <strong class="text-info">33%</strong>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between">
+                            <span>VIT Points Earned:</span>
+                            <strong class="text-warning">150</strong>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card" style="padding: 32px;">
+                        <h4 class="mb-3">
+                            <i class="fas fa-lightbulb me-2"></i>Potential Matches
+                        </h4>
+                        <p class="text-muted mb-3">We found 2 potential matches for your lost iPhone!</p>
+                        <button class="btn btn-vit btn-sm w-100">
+                            <i class="fas fa-eye me-2"></i>View Matches
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Enhanced sample data for VIT Bhopal
+        const sampleItems = [
+            {
+                id: 1,
+                name: "iPhone 14 Pro",
+                category: "electronics",
+                status: "lost",
+                location: "LAB (Laboratory Block)",
+                date: "2024-09-10",
+                description: "Black iPhone 14 Pro with a blue case, cracked screen protector",
+                color: "Black",
+                brand: "Apple",
+                contact: "john.doe@vitbhopal.ac.in",
+                regNo: "21BCE1234"
+            },
+            {
+                id: 2,
+                name: "VIT ID Card",
+                category: "documents",
+                status: "found",
+                location: "Near Mayuri",
+                date: "2024-09-12",
+                description: "Student ID card with photo, belongs to CSE student",
+                color: "White",
+                brand: "VIT Bhopal",
+                contact: "jane.smith@vitbhopal.ac.in",
+                regNo: "21BCE5678"
+            },
+            {
+                id: 3,
+                name: "Diamond Ring",
+                category: "jewelry",
+                status: "lost",
+                location: "Girls Hostel Block 1",
+                date: "2024-09-11",
+                description: "Silver ring with small diamond, very sentimental value",
+                color: "Silver",
+                brand: "Tanishq",
+                contact: "priya.patel@vitbhopal.ac.in",
+                regNo: "21BEC9876"
+            },
+            {
+                id: 4,
+                name: "Lenovo ThinkPad",
+                category: "electronics",
+                status: "found",
+                location: "LC (Learning Center)",
+                date: "2024-09-13",
+                description: "Black Lenovo laptop with multiple programming stickers",
+                color: "Black",
+                brand: "Lenovo",
+                contact: "admin@vitbhopal.ac.in",
+                regNo: "Security"
+            },
+            {
+                id: 5,
+                name: "Nike Backpack",
+                category: "bags",
+                status: "lost",
+                location: "Boys Hostel Block 3",
+                date: "2024-09-09",
+                description: "Blue Nike backpack with books and laptop charger inside",
+                color: "Blue",
+                brand: "Nike",
+                contact: "rahul.kumar@vitbhopal.ac.in",
+                regNo: "21BME2468"
+            },
+            {
+                id: 6,
+                name: "Car Keys",
+                category: "keys",
+                status: "found",
+                location: "Main Gate 2",
+                date: "2024-09-14",
+                description: "Honda car keys with VIT keychain attached",
+                color: "Silver",
+                brand: "Honda",
+                contact: "security@vitbhopal.ac.in",
+                regNo: "Security"
+            }
+        ];
+
+        let isLoggedIn = false;
+        let currentUser = null;
+
+        // Page navigation with enhanced animations
+        function showPage(pageId) {
+            // Hide all pages with fade out
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.remove('active-page');
+            });
+            
+            // Show selected page with fade in
+            setTimeout(() => {
+                const targetPage = document.getElementById(pageId + '-page');
+                targetPage.classList.add('active-page');
+                
+                // Trigger animations for new page
+                if (pageId === 'browse') {
+                    displayItems(sampleItems);
+                } else if (pageId === 'dashboard') {
+                    if (!isLoggedIn) {
+                        showLoginModal();
+                        return;
+                    }
+                    displayUserItems();
+                }
+                
+                // Trigger fade-in animations
+                setTimeout(() => {
+                    targetPage.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right').forEach((element, index) => {
+                        setTimeout(() => {
+                            element.classList.add('show');
+                        }, index * 100);
+                    });
+                }, 100);
+            }, 150);
+        }
+
+        // Show report page with login check
+        function showReportPage() {
+            if (!isLoggedIn) {
+                showLoginModal();
+                return;
+            }
+            showPage('report');
+        }
+
+        // Enhanced display items function
+        function displayItems(items) {
+            const grid = document.getElementById('itemsGrid');
+            const loading = document.getElementById('loadingSpinner');
+            
+            // Show loading
+            loading.classList.add('show');
+            grid.innerHTML = '';
+            
+            setTimeout(() => {
+                loading.classList.remove('show');
+                
+                if (items.length === 0) {
+                    grid.innerHTML = `
+                        <div class="col-12 text-center">
+                            <div class="glass-card" style="padding: 60px; text-align: center;">
+                                <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                                <h4 class="text-muted">No items found</h4>
+                                <p class="text-muted">Try adjusting your search criteria</p>
+                            </div>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                items.forEach((item, index) => {
+                    const itemCard = `
+                        <div class="col-md-6 col-lg-4 mb-4">
+                            <div class="item-card fade-in" style="animation-delay: ${index * 0.1}s;">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <h5 class="mb-0 fw-bold">${item.name}</h5>
+                                    <span class="status-badge status-${item.status}">${item.status.toUpperCase()}</span>
+                                </div>
+                                <div class="mb-2">
+                                    <small class="text-muted">
+                                        <i class="fas fa-map-marker-alt me-1"></i>${item.location}
+                                    </small>
+                                </div>
+                                <div class="mb-2">
+                                    <small class="text-muted">
+                                        <i class="fas fa-calendar me-1"></i>${new Date(item.date).toLocaleDateString()}
+                                    </small>
+                                </div>
+                                <p class="mb-3 text-muted">${item.description}</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="badge bg-light text-dark">${item.category}</span>
+                                    <button class="btn btn-vit btn-sm" onclick="showItemDetails(${item.id})">
+                                        <i class="fas fa-eye me-1"></i>Details
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    grid.innerHTML += itemCard;
+                });
+                
+                // Trigger animations
+                setTimeout(() => {
+                    grid.querySelectorAll('.fade-in').forEach(element => {
+                        element.classList.add('show');
+                    });
+                }, 100);
+            }, 800);
+        }
+
+        // Enhanced filter function
+        function filterItems() {
+            const searchTerm = document.getElementById('searchInput')?.value.toLowerCase() || '';
+            const categoryFilter = document.getElementById('categoryFilter')?.value || '';
+            const statusFilter = document.getElementById('statusFilter')?.value || '';
+            
+            let filteredItems = sampleItems.filter(item => {
+                const matchesSearch = item.name.toLowerCase().includes(searchTerm) || 
+                                    item.description.toLowerCase().includes(searchTerm) ||
+                                    item.location.toLowerCase().includes(searchTerm);
+                const matchesCategory = !categoryFilter || item.category === categoryFilter;
+                const matchesStatus = !statusFilter || item.status === statusFilter;
+                
+                return matchesSearch && matchesCategory && matchesStatus;
+            });
+            
+            displayItems(filteredItems);
+        }
+
+        // Enhanced submit report function
+        function submitReport(event, type) {
+            event.preventDefault();
+            
+            if (!isLoggedIn) {
+                showLoginModal();
+                return;
+            }
+            
+            // Show loading state
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Submitting...';
+            submitBtn.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Reset button
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                
+                // Show success message
+                showAlert(`${type.charAt(0).toUpperCase() + type.slice(1)} item reported successfully! 
+                          You will be notified when potential matches are found. VIT Security has been informed.`, 'success');
+                
+                // Reset form
+                event.target.reset();
+                
+                // Switch to dashboard
+                setTimeout(() => {
+                    showPage('dashboard');
+                }, 2000);
+            }, 2000);
+        }
+
+        // Enhanced user items display
+        function displayUserItems() {
+            const container = document.getElementById('userItems');
+            const userItems = sampleItems.slice(0, 3); // Show first 3 items as user's items
+            
+            container.innerHTML = '';
+            
+            if (userItems.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-5">
+                        <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                        <h5 class="text-muted">No items reported yet</h5>
+                        <p class="text-muted">Click "Report Item" to add your first item</p>
+                        <button class="btn btn-vit" onclick="showReportPage()">
+                            <i class="fas fa-plus me-2"></i>Report First Item
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            
+            userItems.forEach((item, index) => {
+                container.innerHTML += `
+                    <div class="item-card fade-in mb-3" style="animation-delay: ${index * 0.1}s;">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <h6 class="fw-bold mb-1">${item.name}</h6>
+                                <p class="text-muted mb-2">
+                                    <i class="fas fa-map-marker-alt me-1"></i>${item.location} • 
+                                    <i class="fas fa-calendar me-1"></i>${new Date(item.date).toLocaleDateString()}
+                                </p>
+                                <span class="status-badge status-${item.status}">${item.status.toUpperCase()}</span>
+                            </div>
+                            <div class="col-md-4 text-end">
+                                <button class="btn btn-outline-primary btn-sm me-2" onclick="editItem(${item.id})">
+                                    <i class="fas fa-edit me-1"></i>Edit
+                                </button>
+                                <button class="btn btn-outline-danger btn-sm" onclick="deleteItem(${item.id})">
+                                    <i class="fas fa-trash me-1"></i>Delete
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            // Trigger animations
+            setTimeout(() => {
+                container.querySelectorAll('.fade-in').forEach(element => {
+                    element.classList.add('show');
+                });
+            }, 100);
+        }
+
+        // Modal functions
+        function showLoginModal() {
+            const modal = new bootstrap.Modal(document.getElementById('loginModal'));
+            modal.show();
+        }
+
+        function showSignupModal() {
+            const loginModal = bootstrap.Modal.getInstance(document.getElementById('loginModal'));
+            if (loginModal) loginModal.hide();
+            
+            setTimeout(() => {
+                const modal = new bootstrap.Modal(document.getElementById('signupModal'));
+                modal.show();
+            }, 300);
+        }
+
+        // Authentication functions
+        function handleLogin(event) {
+            event.preventDefault();
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Logging in...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                isLoggedIn = true;
+                currentUser = {
+                    name: 'John Doe',
+                    email: 'john.doe@vitbhopal.ac.in',
+                    regNo: '21BCE1234'
+                };
+                
+                // Update navbar
+                document.querySelector('.navbar .btn-vit').innerHTML = 
+                    '<i class="fas fa-user me-1"></i>John Doe';
+                document.querySelector('.navbar .btn-vit').onclick = () => showPage('dashboard');
+                
+                // Hide modal
+                const modal = bootstrap.Modal.getInstance(document.getElementById('loginModal'));
+                modal.hide();
+                
+                showAlert('Login successful! Welcome to VIT Bhopal Lost & Found.', 'success');
+                
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }, 1500);
+        }
+
+        function handleSignup(event) {
+            event.preventDefault();
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Creating Account...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                // Hide modal
+                const modal = bootstrap.Modal.getInstance(document.getElementById('signupModal'));
+                modal.hide();
+                
+                showAlert('Account created successfully! Please check your VIT email to verify your account.', 'success');
+                
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                
+                // Show login modal after short delay
+                setTimeout(() => {
+                    showLoginModal();
+                }, 2000);
+            }, 2000);
+        }
+
+        // Enhanced item details function
+        function showItemDetails(itemId) {
+            const item = sampleItems.find(i => i.id === itemId);
+            if (!item) return;
+            
+            // Create detailed modal
+            const detailModal = `
+                <div class="modal fade" id="itemDetailModal" tabindex="-1">
+                    <div class="modal-dialog modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">
+                                    <i class="fas fa-info-circle me-2"></i>${item.name}
+                                </h5>
+                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <strong>Status:</strong>
+                                            <span class="status-badge status-${item.status} ms-2">${item.status.toUpperCase()}</span>
+                                        </div>
+                                        <div class="mb-3">
+                                            <strong>Category:</strong> ${item.category}
+                                        </div>
+                                        <div class="mb-3">
+                                            <strong>Brand:</strong> ${item.brand}
+                                        </div>
+                                        <div class="mb-3">
+                                            <strong>Color:</strong> ${item.color}
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <strong>Location:</strong> ${item.location}
+                                        </div>
+                                        <div class="mb-3">
+                                            <strong>Date:</strong> ${new Date(item.date).toLocaleDateString()}
+                                        </div>
+                                        <div class="mb-3">
+                                            <strong>Registration No:</strong> ${item.regNo}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <strong>Description:</strong>
+                                    <p class="mt-2 text-muted">${item.description}</p>
+                                </div>
+                                ${isLoggedIn ? `
+                                    <div class="mb-3">
+                                        <strong>Contact Information:</strong>
+                                        <p class="mt-2">
+                                            <i class="fas fa-envelope me-2"></i>${item.contact}<br>
+                                            <small class="text-muted">Contact available after login</small>
+                                        </p>
+                                    </div>
+                                ` : `
+                                    <div class="alert alert-warning">
+                                        <i class="fas fa-lock me-2"></i>
+                                        <strong>Login required</strong> to view contact information
+                                    </div>
+                                `}
+                            </div>
+                            <div class="modal-footer">
+                                ${isLoggedIn ? `
+                                    <button type="button" class="btn btn-vit" onclick="contactOwner(${item.id})">
+                                        <i class="fas fa-envelope me-2"></i>Contact ${item.status === 'lost' ? 'Reporter' : 'Finder'}
+                                    </button>
+                                ` : `
+                                    <button type="button" class="btn btn-vit" onclick="showLoginModal()">
+                                        <i class="fas fa-sign-in-alt me-2"></i>Login to Contact
+                                    </button>
+                                `}
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Remove existing modal if any
+            const existingModal = document.getElementById('itemDetailModal');
+            if (existingModal) {
+                existingModal.remove();
+            }
+            
+            // Add new modal to body
+            document.body.insertAdjacentHTML('beforeend', detailModal);
+            
+            // Show modal
+            const modal = new bootstrap.Modal(document.getElementById('itemDetailModal'));
+            modal.show();
+            
+            // Remove modal from DOM when hidden
+            document.getElementById('itemDetailModal').addEventListener('hidden.bs.modal', function() {
+                this.remove();
+            });
+        }
+
+        // Contact owner function
+        function contactOwner(itemId) {
+            const item = sampleItems.find(i => i.id === itemId);
+            if (!item || !isLoggedIn) return;
+            
+            showAlert(`Contact information sent to ${item.contact}. You will receive a response within 24 hours.`, 'success');
+            
+            // Close item detail modal
+            const modal = bootstrap.Modal.getInstance(document.getElementById('itemDetailModal'));
+            if (modal) modal.hide();
+        }
+
+        // Edit and delete functions for user items
+        function editItem(itemId) {
+            showAlert('Edit functionality will be available in the next update.', 'info');
+        }
+
+        function deleteItem(itemId) {
+            if (confirm('Are you sure you want to delete this item? This action cannot be undone.')) {
+                showAlert('Item deleted successfully.', 'success');
+                // Refresh dashboard
+                displayUserItems();
+            }
+        }
+
+        // Enhanced alert function
+        function showAlert(message, type) {
+            // Remove existing alerts
+            const existingAlerts = document.querySelectorAll('.alert-custom');
+            existingAlerts.forEach(alert => alert.remove());
+            
+            const alertClass = type === 'success' ? 'alert-success-custom' : 
+                              type === 'error' ? 'alert-error-custom' : 'alert-info-custom';
+            
+            const alertIcon = type === 'success' ? 'fas fa-check-circle' : 
+                             type === 'error' ? 'fas fa-exclamation-triangle' : 'fas fa-info-circle';
+            
+            const alertHtml = `
+                <div class="alert alert-custom ${alertClass} position-fixed" style="top: 100px; right: 20px; z-index: 9999; min-width: 300px;">
+                    <i class="${alertIcon} me-2"></i>
+                    ${message}
+                    <button type="button" class="btn-close ms-auto" onclick="this.parentElement.remove()"></button>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', alertHtml);
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                const alert = document.querySelector('.alert-custom');
+                if (alert) {
+                    alert.style.opacity = '0';
+                    alert.style.transform = 'translateX(100%)';
+                    setTimeout(() => alert.remove(), 300);
+                }
+            }, 5000);
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize animations
+            setTimeout(() => {
+                document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right').forEach((element, index) => {
+                    setTimeout(() => {
+                        element.classList.add('show');
+                    }, index * 200);
+                });
+            }, 500);
+            
+            // Initialize with browse items
+            displayItems(sampleItems);
+            
+            // Add search event listeners
+            const searchInput = document.getElementById('searchInput');
+            const categoryFilter = document.getElementById('categoryFilter');
+            const statusFilter = document.getElementById('statusFilter');
+            
+            if (searchInput) {
+                searchInput.addEventListener('input', debounce(filterItems, 300));
+            }
+            if (categoryFilter) {
+                categoryFilter.addEventListener('change', filterItems);
+            }
+            if (statusFilter) {
+                statusFilter.addEventListener('change', filterItems);
+            }
+            
+            // Close dropdowns when clicking outside
+            document.addEventListener('click', function(event) {
+                if (!event.target.closest('.navbar-nav')) {
+                    const navbarCollapse = document.getElementById('navbarNav');
+                    if (navbarCollapse.classList.contains('show')) {
+                        bootstrap.Collapse.getInstance(navbarCollapse).hide();
+                    }
+                }
+            });
+        });
+
+        // Debounce function for search
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        // Add smooth scrolling for better UX
+        function smoothScrollTo(element) {
+            element.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(event) {
+            // Ctrl/Cmd + K for search
+            if ((event.ctrlKey || event.metaKey) && event.key === 'k') {
+                event.preventDefault();
+                const searchInput = document.getElementById('searchInput');
+                if (searchInput) {
+                    showPage('browse');
+                    setTimeout(() => searchInput.focus(), 300);
+                }
+            }
+            
+            // Escape to close modals
+            if (event.key === 'Escape') {
+                const openModals = document.querySelectorAll('.modal.show');
+                openModals.forEach(modal => {
+                    bootstrap.Modal.getInstance(modal)?.hide();
+                });
+            }
+        });
+
+        // Add loading states for better perceived performance
+        function showLoadingState(element, text = 'Loading...') {
+            const originalContent = element.innerHTML;
+            element.innerHTML = `<i class="fas fa-spinner fa-spin me-2"></i>${text}`;
+            element.disabled = true;
+            
+            return function hideLoading() {
+                element.innerHTML = originalContent;
+                element.disabled = false;
+            };
+        }
+
+        // Enhanced form validation
+        function validateForm(form) {
+            const requiredFields = form.querySelectorAll('[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    field.classList.add('is-invalid');
+                    isValid = false;
+                } else {
+                    field.classList.remove('is-invalid');
+                }
+            });
+            
+            // Email validation
+            const emailFields = form.querySelectorAll('input[type="email"]');
+            emailFields.forEach(field => {
+                if (field.value && !isValidEmail(field.value)) {
+                    field.classList.add('is-invalid');
+                    isValid = false;
+                }
+            });
+            
+            return isValid;
+        }
+
+        function isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        // Add real-time form validation
+        document.addEventListener('input', function(event) {
+            if (event.target.matches('input[required], textarea[required], select[required]')) {
+                if (event.target.value.trim()) {
+                    event.target.classList.remove('is-invalid');
+                    event.target.classList.add('is-valid');
+                } else {
+                    event.target.classList.remove('is-valid');
+                }
+            }
+            
+            if (event.target.type === 'email' && event.target.value) {
+                if (isValidEmail(event.target.value)) {
+                    event.target.classList.remove('is-invalid');
+                    event.target.classList.add('is-valid');
+                } else {
+                    event.target.classList.remove('is-valid');
+                    event.target.classList.add('is-invalid');
+                }
+            }
+        });
+
+        // Add intersection observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements when they're added to the DOM
+        function observeElements() {
+            document.querySelectorAll('.fade-in:not(.show), .slide-in-left:not(.show), .slide-in-right:not(.show)').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Call observe elements on page load and after dynamic content updates
+        document.addEventListener('DOMContentLoaded', observeElements);
+
+        // Add PWA-like features
+        let deferredPrompt;
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            deferredPrompt = e;
+            // Show install button
+            const installBtn = document.createElement('button');
+            installBtn.className = 'btn btn-outline-vit position-fixed';
+            installBtn.style.cssText = 'bottom: 20px; left: 20px; z-index: 1000;';
+            installBtn.innerHTML = '<i class="fas fa-download me-2"></i>Install App';
+            installBtn.addEventListener('click', () => {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        console.log('User accepted the install prompt');
+                    }
+                    deferredPrompt = null;
+                    installBtn.remove();
+                });
+            });
+            document.body.appendChild(installBtn);
+        });
+    </script>
+</body>
+</html>
